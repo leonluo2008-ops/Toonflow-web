@@ -421,6 +421,7 @@
       "taskCenter": "タスクセンター",
       "novel": "小説の原文",
       "scriptAgent": "シナリオ Agent",
+      "scriptCreation": "Script Creation",
       "scriptManage": "シナリオ管理",
       "cornerScape": "キャラ・背景制作",
       "production": "動画制作",
@@ -480,6 +481,7 @@
           "title": "即効性のある言葉"
         },
         "basedOnScript": "脚本に基づいて",
+        "basedOnScriptCreation": "Script Creation",
         "mdFile": "ビジュアルマニュアルファイル",
         "directorManual": "ディレクターズハンドブック",
         "addDirectorManual": "新しいディレクターマニュアル",
@@ -537,7 +539,8 @@
       },
       "type": {
         "novel": "原作小説に基づいて",
-        "script": "小説の脚本に基づく"
+        "script": "小説の脚本に基づく",
+        "scriptCreation": "Script Creation"
       }
     },
     "novel": {
@@ -662,6 +665,9 @@
       "storySkeleton": "ストーリーの骨格",
       "adaptationStrategy": "脚色戦略",
       "script": "シナリオ",
+      "storySkeletonSC": "L0-L2 Framework",
+      "adaptationStrategySC": "L3 Chapter Outline",
+      "scriptSC": "Chapter Text",
       "noContent": "コンテンツがありません",
       "relatedAssets": "関連アセット",
       "editScript": "シナリオを編集",

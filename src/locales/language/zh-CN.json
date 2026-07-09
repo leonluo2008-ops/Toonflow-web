@@ -640,6 +640,7 @@
       "taskCenter": "任务中心",
       "novel": "小说原文",
       "scriptAgent": "剧本Agent",
+      "scriptCreation": "剧本创作",
       "scriptManage": "剧本管理",
       "cornerScape": "塑角造景",
       "production": "视频生产",
@@ -699,6 +700,7 @@
           "title": "提示词"
         },
         "basedOnScript": "基于剧本",
+        "basedOnScriptCreation": "剧本创作",
         "mdFile": "视觉手册文件",
         "directorManual": "导演手册",
         "addDirectorManual": "新建导演手册",
@@ -756,7 +758,8 @@
       },
       "type": {
         "novel": "基于小说原文",
-        "script": "基于小说剧本"
+        "script": "基于小说剧本",
+        "scriptCreation": "剧本创作"
       }
     },
     "novel": {
@@ -882,6 +885,9 @@
       "storySkeleton": "故事骨架",
       "adaptationStrategy": "改编策略",
       "script": "剧本",
+      "storySkeletonSC": "L0-L2框架",
+      "adaptationStrategySC": "L3分章大纲",
+      "scriptSC": "章节正文",
       "noContent": "暂无内容",
       "relatedAssets": "关联资产",
       "editScript": "编辑剧本",

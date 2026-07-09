@@ -422,6 +422,7 @@
       "taskCenter": "ศูนย์งาน",
       "novel": "ต้นฉบับนิยาย",
       "scriptAgent": "Agent บทภาพยนตร์",
+      "scriptCreation": "Script Creation",
       "scriptManage": "จัดการบทภาพยนตร์",
       "cornerScape": "สร้างตัวละครและฉาก",
       "production": "ผลิตวิดีโอ",
@@ -481,6 +482,7 @@
           "title": "คำพูดที่รวดเร็ว"
         },
         "basedOnScript": "ขึ้นอยู่กับสคริปต์",
+        "basedOnScriptCreation": "Script Creation",
         "mdFile": "ไฟล์คู่มือภาพ",
         "directorManual": "คู่มือกรรมการ",
         "addDirectorManual": "คู่มือกรรมการใหม่",
@@ -538,7 +540,8 @@
       },
       "type": {
         "novel": "อิงจากนวนิยายต้นฉบับ",
-        "script": "อิงจากบทนวนิยาย"
+        "script": "อิงจากบทนวนิยาย",
+        "scriptCreation": "Script Creation"
       }
     },
     "novel": {
@@ -663,6 +666,9 @@
       "storySkeleton": "โครงเรื่อง",
       "adaptationStrategy": "กลยุทธ์การดัดแปลง",
       "script": "บทภาพยนตร์",
+      "storySkeletonSC": "L0-L2 Framework",
+      "adaptationStrategySC": "L3 Chapter Outline",
+      "scriptSC": "Chapter Text",
       "noContent": "ยังไม่มีเนื้อหา",
       "relatedAssets": "สินทรัพย์ที่เกี่ยวข้อง",
       "editScript": "แก้ไขบทภาพยนตร์",

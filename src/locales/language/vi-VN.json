@@ -412,6 +412,7 @@
       "taskCenter": "Trung tâm tác vụ",
       "novel": "Bản gốc tiểu thuyết",
       "scriptAgent": "Agent Kịch bản",
+      "scriptCreation": "Script Creation",
       "scriptManage": "Quản lý kịch bản",
       "cornerScape": "Nhân vật & Bối cảnh",
       "production": "Sản xuất video",
@@ -471,6 +472,7 @@
           "title": "lời nhắc"
         },
         "basedOnScript": "dựa trên kịch bản",
+        "basedOnScriptCreation": "Script Creation",
         "mdFile": "tập tin hướng dẫn trực quan",
         "directorManual": "Sổ tay Giám đốc",
         "addDirectorManual": "Hướng dẫn đạo diễn mới",
@@ -528,7 +530,8 @@
       },
       "type": {
         "novel": "Dựa trên tiểu thuyết gốc",
-        "script": "Dựa trên kịch bản tiểu thuyết"
+        "script": "Dựa trên kịch bản tiểu thuyết",
+        "scriptCreation": "Script Creation"
       }
     },
     "novel": {
@@ -653,6 +656,9 @@
       "storySkeleton": "Khung xương cốt truyện",
       "adaptationStrategy": "Chiến lược chuyển thể",
       "script": "Kịch bản",
+      "storySkeletonSC": "L0-L2 Framework",
+      "adaptationStrategySC": "L3 Chapter Outline",
+      "scriptSC": "Chapter Text",
       "noContent": "Chưa có nội dung",
       "relatedAssets": "Tài nguyên liên kết",
       "editScript": "Chỉnh sửa kịch bản",

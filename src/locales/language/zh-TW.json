@@ -425,6 +425,7 @@
       "taskCenter": "任務中心",
       "novel": "小說原文",
       "scriptAgent": "劇本 Agent",
+      "scriptCreation": "劇本創作",
       "scriptManage": "劇本管理",
       "cornerScape": "塑造角色與場景",
       "production": "影片製作",
@@ -447,6 +448,7 @@
         "selectType": "選擇專案類型",
         "basedOnNovel": "基於小說原文",
         "basedOnScript": "基於劇本",
+        "basedOnScriptCreation": "劇本創作",
         "projectName": "專案名稱",
         "projectNamePh": "請輸入專案名稱",
         "novelType": "小說類型",
@@ -541,7 +543,8 @@
       },
       "type": {
         "novel": "基於小說原文",
-        "script": "基於小說劇本"
+        "script": "基於小說劇本",
+        "scriptCreation": "劇本創作"
       }
     },
     "novel": {
@@ -666,6 +669,9 @@
       "storySkeleton": "故事骨架",
       "adaptationStrategy": "改編策略",
       "script": "劇本",
+      "storySkeletonSC": "L0-L2框架",
+      "adaptationStrategySC": "L3分章大綱",
+      "scriptSC": "章節正文",
       "noContent": "暫無內容",
       "relatedAssets": "關聯資產",
       "editScript": "編輯劇本",

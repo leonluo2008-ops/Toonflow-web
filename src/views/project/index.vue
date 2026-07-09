@@ -23,7 +23,7 @@
           </div>
           <div>
             <t-tag shape="round">
-              {{ project.projectType == "novel" ? $t(`workbench.project.type.novel`) : $t(`workbench.project.type.script`) }}
+              {{ $t(`workbench.project.type.${project.projectType}`) || project.projectType }}
             </t-tag>
           </div>
         </div>
@@ -118,6 +118,7 @@ async function openProject(projectId: string | undefined) {
   project.value = item;
   if (item.projectType === "novel") router.push(`/novel`);
   else if (item.projectType === "script") router.push(`/script`);
+  else if (item.projectType === "scriptCreation") router.push(`/scriptAgent`);
 }
 
 function openEdit(item: {

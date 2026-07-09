@@ -421,6 +421,7 @@
       "taskCenter": "Центр задач",
       "novel": "Текст романа",
       "scriptAgent": "Сценарий Agent",
+      "scriptCreation": "Script Creation",
       "scriptManage": "Управление сценариями",
       "cornerScape": "Персонажи и сцены",
       "production": "Создание видео",
@@ -480,6 +481,7 @@
           "title": "подсказать слово"
         },
         "basedOnScript": "на основе сценария",
+        "basedOnScriptCreation": "Script Creation",
         "mdFile": "визуальный файл руководства",
         "directorManual": "Справочник директора",
         "addDirectorManual": "Новое руководство директора",
@@ -537,7 +539,8 @@
       },
       "type": {
         "novel": "По мотивам оригинального романа",
-        "script": "По новому сценарию"
+        "script": "По новому сценарию",
+        "scriptCreation": "Script Creation"
       }
     },
     "novel": {
@@ -662,6 +665,9 @@
       "storySkeleton": "Скелет истории",
       "adaptationStrategy": "Стратегия адаптации",
       "script": "Сценарий",
+      "storySkeletonSC": "L0-L2 Framework",
+      "adaptationStrategySC": "L3 Chapter Outline",
+      "scriptSC": "Chapter Text",
       "noContent": "Нет содержимого",
       "relatedAssets": "Связанные ассеты",
       "editScript": "Редактировать сценарий",

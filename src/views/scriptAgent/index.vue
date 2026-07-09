@@ -104,7 +104,7 @@
             <!-- <t-tab-panel :value="1" :label="$t('workbench.scriptAgent.chapterEvents')">
               <pre>{{ planData.event }}</pre>
             </t-tab-panel> -->
-            <t-tab-panel :value="1" :label="$t('workbench.scriptAgent.storySkeleton')">
+            <t-tab-panel :value="1" :label="isScriptCreation ? $t('workbench.scriptAgent.storySkeletonSC') : $t('workbench.scriptAgent.storySkeleton')">
               <div class="panelContent">
                 <MdPreview
                   v-if="planData.storySkeleton"
@@ -113,7 +113,7 @@
                 <t-empty v-else :title="$t('workbench.scriptAgent.noContent')" />
               </div>
             </t-tab-panel>
-            <t-tab-panel :value="2" :label="$t('workbench.scriptAgent.adaptationStrategy')">
+            <t-tab-panel :value="2" :label="isScriptCreation ? $t('workbench.scriptAgent.adaptationStrategySC') : $t('workbench.scriptAgent.adaptationStrategy')">
               <div class="panelContent">
                 <MdPreview
                   v-if="planData.adaptationStrategy"
@@ -122,7 +122,7 @@
                 <t-empty v-else :title="$t('workbench.scriptAgent.noContent')" />
               </div>
             </t-tab-panel>
-            <t-tab-panel :value="3" :label="$t('workbench.scriptAgent.script')">
+            <t-tab-panel :value="3" :label="isScriptCreation ? $t('workbench.scriptAgent.scriptSC') : $t('workbench.scriptAgent.script')">
               <div class="panelContent">
                 <t-empty v-if="!planData.script?.length" :title="$t('workbench.scriptAgent.noContent')" />
                 <div v-else class="scriptList">
@@ -215,6 +215,7 @@ import axios from "@/utils/axios";
 import type { ChatMessagesData } from "@tdesign-vue-next/chat";
 import projectStore from "@/stores/project";
 const { project } = storeToRefs(projectStore());
+const isScriptCreation = computed(() => project.value?.projectType === "scriptCreation");
 import editMdPreivew from "@/components/editMdPreivew.vue";
 import scriptAgentStore from "@/stores/scriptAgent";
 const { connected, messages, status, planData, thinkLevel } = storeToRefs(scriptAgentStore());

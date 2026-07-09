@@ -545,6 +545,7 @@
       "taskCenter": "Task Center",
       "novel": "Novel Text",
       "scriptAgent": "Script Agent",
+      "scriptCreation": "Script Creation",
       "scriptManage": "Script Management",
       "cornerScape": "Characters & Scenes",
       "production": "Video Production",
@@ -604,6 +605,7 @@
           "title": "prompt word"
         },
         "basedOnScript": "based on script",
+        "basedOnScriptCreation": "Script Creation",
         "mdFile": "visual manual file",
         "directorManual": "Director's Handbook",
         "addDirectorManual": "New director manual",
@@ -661,7 +663,8 @@
       },
       "type": {
         "novel": "Based on the original novel",
-        "script": "Based on novel script"
+        "script": "Based on novel script",
+        "scriptCreation": "Script Creation"
       }
     },
     "novel": {
@@ -787,6 +790,9 @@
       "storySkeleton": "Story Skeleton",
       "adaptationStrategy": "Adaptation Strategy",
       "script": "Script",
+      "storySkeletonSC": "L0-L2 Framework",
+      "adaptationStrategySC": "L3 Chapter Outline",
+      "scriptSC": "Chapter Text",
       "noContent": "No content",
       "relatedAssets": "Related Assets",
       "editScript": "Edit Script",
