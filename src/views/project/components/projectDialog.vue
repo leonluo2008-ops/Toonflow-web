@@ -52,10 +52,11 @@
             </template>
             <template v-if="formState.projectType === 'scriptCreation'">
               <t-form-item label="写手人设">
-                <t-textarea
+                <t-select
                   v-model="formState.authorPersona"
-                  :autosize="{ minRows: 3, maxRows: 6 }"
-                  placeholder="描述写手的人设，如：擅长玄幻类网文，文风轻松幽默，喜欢用第三人称全知视角，节奏偏快，对话多" />
+                  :options="personaOptions"
+                  placeholder="请选择写手人设"
+                  clearable />
               </t-form-item>
               <t-form-item label="目标读者">
                 <t-textarea
@@ -299,7 +300,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, computed } from "vue";
+import { ref, watch, computed, onMounted } from "vue";
 import axios from "@/utils/axios";
 import { MdEditor } from "md-editor-v3";
 import settingStore from "@/stores/setting";
@@ -434,6 +435,16 @@ const DEFAULT_FORM: () => ProjectFormData & { id: number; era: string; createTim
 
 // ===== 表单 =====
 const formState = ref(DEFAULT_FORM());
+const personaOptions = ref<{ label: string; value: string }[]>([]);
+
+onMounted(async () => {
+  try {
+    const { data: res } = await axios.get("/project/getAuthorPersonas");
+    personaOptions.value = (res.data || []).map((name: string) => ({ label: name, value: name }));
+  } catch {
+    // 加载失败时不阻塞对话框
+  }
+});
 
 function resetForm() {
   formState.value = DEFAULT_FORM();
