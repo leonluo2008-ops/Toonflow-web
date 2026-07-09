@@ -59,10 +59,11 @@
                   clearable />
               </t-form-item>
               <t-form-item label="目标读者">
-                <t-textarea
+                <t-select
                   v-model="formState.targetAudience"
-                  :autosize="{ minRows: 2, maxRows: 4 }"
-                  placeholder="描述目标读者画像，如：18-30岁男性，喜欢快节奏爽文，追更频率高" />
+                  :options="audienceOptions"
+                  placeholder="请选择目标读者"
+                  clearable />
               </t-form-item>
             </template>
             <t-form-item :label="$t('workbench.project.dialog.novelIntro')">
@@ -436,11 +437,18 @@ const DEFAULT_FORM: () => ProjectFormData & { id: number; era: string; createTim
 // ===== 表单 =====
 const formState = ref(DEFAULT_FORM());
 const personaOptions = ref<{ label: string; value: string }[]>([]);
+const audienceOptions = ref<{ label: string; value: string }[]>([]);
 
 onMounted(async () => {
   try {
     const { data: res } = await axios.get("/project/getAuthorPersonas");
     personaOptions.value = (res.data || []).map((name: string) => ({ label: name, value: name }));
+  } catch {
+    // 加载失败时不阻塞对话框
+  }
+  try {
+    const { data: res } = await axios.get("/project/getTargetAudiences");
+    audienceOptions.value = (res.data || []).map((name: string) => ({ label: name, value: name }));
   } catch {
     // 加载失败时不阻塞对话框
   }
