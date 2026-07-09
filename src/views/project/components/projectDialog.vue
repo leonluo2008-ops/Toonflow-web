@@ -26,27 +26,44 @@
             <t-form-item :label="$t('workbench.project.dialog.novelType')">
               <t-input v-model="formState.type" :placeholder="$t('workbench.project.dialog.novelTypePh')" />
             </t-form-item>
-            <t-form-item :label="$t('workbench.project.dialog.modelData')">
-              <div class="ac" style="gap: 5px; width: 100%">
-                <modelSelect v-model="formState.imageModel" type="image" />
-                <t-select v-model="formState.imageQuality" class="paramSelect ml-5" :placeholder="$t('workbench.production.editImage.quality')">
-                  <t-option value="1K" label="1K" />
-                  <t-option value="2K" label="2K" />
-                  <t-option value="4K" label="4K" />
-                </t-select>
-              </div>
-            </t-form-item>
-            <t-form-item :label="$t('workbench.project.dialog.videoModelData')">
-              <div class="ac" style="gap: 5px; width: 100%">
-                <modelSelect v-model="formState.videoModel" type="video" @change="changeFn" :changeConfig="true" />
-                <t-select v-model="formState.mode" class="paramSelect ml-5" :placeholder="$t('workbench.production.editImage.mode')">
-                  <t-option v-for="value in mode" :key="value.value" :value="value.value" :label="value.label" />
-                </t-select>
-              </div>
-            </t-form-item>
-            <t-form-item :label="$t('workbench.project.dialog.videoRatio')">
-              <t-select v-model="formState.videoRatio" :options="RATIO_OPTIONS" />
-            </t-form-item>
+            <!-- 短剧专属参数：图像/视频模型、比例 -->
+            <template v-if="formState.projectType !== 'scriptCreation'">
+              <t-form-item :label="$t('workbench.project.dialog.modelData')">
+                <div class="ac" style="gap: 5px; width: 100%">
+                  <modelSelect v-model="formState.imageModel" type="image" />
+                  <t-select v-model="formState.imageQuality" class="paramSelect ml-5" :placeholder="$t('workbench.production.editImage.quality')">
+                    <t-option value="1K" label="1K" />
+                    <t-option value="2K" label="2K" />
+                    <t-option value="4K" label="4K" />
+                  </t-select>
+                </div>
+              </t-form-item>
+              <t-form-item :label="$t('workbench.project.dialog.videoModelData')">
+                <div class="ac" style="gap: 5px; width: 100%">
+                  <modelSelect v-model="formState.videoModel" type="video" @change="changeFn" :changeConfig="true" />
+                  <t-select v-model="formState.mode" class="paramSelect ml-5" :placeholder="$t('workbench.production.editImage.mode')">
+                    <t-option v-for="value in mode" :key="value.value" :value="value.value" :label="value.label" />
+                  </t-select>
+                </div>
+              </t-form-item>
+              <t-form-item :label="$t('workbench.project.dialog.videoRatio')">
+                <t-select v-model="formState.videoRatio" :options="RATIO_OPTIONS" />
+              </t-form-item>
+            </template>
+            <template v-if="formState.projectType === 'scriptCreation'">
+              <t-form-item label="写手人设">
+                <t-textarea
+                  v-model="formState.authorPersona"
+                  :autosize="{ minRows: 3, maxRows: 6 }"
+                  placeholder="描述写手的人设，如：擅长玄幻类网文，文风轻松幽默，喜欢用第三人称全知视角，节奏偏快，对话多" />
+              </t-form-item>
+              <t-form-item label="目标读者">
+                <t-textarea
+                  v-model="formState.targetAudience"
+                  :autosize="{ minRows: 2, maxRows: 4 }"
+                  placeholder="描述目标读者画像，如：18-30岁男性，喜欢快节奏爽文，追更频率高" />
+              </t-form-item>
+            </template>
             <t-form-item :label="$t('workbench.project.dialog.novelIntro')">
               <t-textarea
                 v-model="formState.intro"
@@ -55,7 +72,7 @@
             </t-form-item>
           </t-form>
         </div>
-        <div class="formRight">
+        <div class="formRight" v-if="formState.projectType !== 'scriptCreation'">
           <t-form label-align="top">
             <t-form-item>
               <div class="artStylePicker">
@@ -313,6 +330,8 @@ const emit = defineEmits<{
       projectType: string;
       imageQuality: "1K" | "2K" | "4K" | "";
       mode: string;
+      authorPersona: string;
+      targetAudience: string;
     },
   ): void;
 }>();
@@ -332,6 +351,8 @@ interface ProjectData {
   imageQuality: "1K" | "2K" | "4K" | "";
   visualManual?: string;
   mode: string;
+  authorPersona?: string;
+  targetAudience?: string;
 }
 
 interface ProjectFormData {
@@ -346,6 +367,8 @@ interface ProjectFormData {
   videoModel: string;
   imageQuality: "1K" | "2K" | "4K" | "";
   mode: string;
+  authorPersona: string;
+  targetAudience: string;
 }
 interface VisualManualItem {
   name: string;
@@ -405,6 +428,8 @@ const DEFAULT_FORM: () => ProjectFormData & { id: number; era: string; createTim
   imageQuality: "",
   mode: "",
   directorManual: "",
+  authorPersona: "",
+  targetAudience: "",
 });
 
 // ===== 表单 =====
@@ -422,14 +447,17 @@ function handleCancel() {
 function handleOk() {
   if (!formState.value.name) return window.$message.warning($t("workbench.project.msg.enterProjectName"));
   if (!formState.value.type) return window.$message.warning($t("workbench.project.msg.enterProjectType"));
-  if (!formState.value.imageModel) return window.$message.warning($t("workbench.project.msg.enterImageModel"));
-  if (!formState.value.videoModel) return window.$message.warning($t("workbench.project.msg.enterVideoModel"));
-  if (!formState.value.artStyle) return window.$message.warning($t("workbench.project.msg.enterArtStyle"));
-  if (!formState.value.directorManual) return window.$message.warning($t("workbench.project.msg.directorManual"));
-  if (!formState.value.videoRatio) return window.$message.warning($t("workbench.project.msg.enterVideoRatio"));
   if (!formState.value.intro) return window.$message.warning($t("workbench.project.msg.enterProjectIntro"));
-  if (!formState.value.imageQuality) return window.$message.warning($t("workbench.project.msg.enterProjectQuality"));
-  if (!formState.value.mode) return window.$message.warning($t("workbench.project.msg.selectMode"));
+  // 短剧专属校验
+  if (formState.value.projectType !== "scriptCreation") {
+    if (!formState.value.imageModel) return window.$message.warning($t("workbench.project.msg.enterImageModel"));
+    if (!formState.value.videoModel) return window.$message.warning($t("workbench.project.msg.enterVideoModel"));
+    if (!formState.value.artStyle) return window.$message.warning($t("workbench.project.msg.enterArtStyle"));
+    if (!formState.value.directorManual) return window.$message.warning($t("workbench.project.msg.directorManual"));
+    if (!formState.value.videoRatio) return window.$message.warning($t("workbench.project.msg.enterVideoRatio"));
+    if (!formState.value.imageQuality) return window.$message.warning($t("workbench.project.msg.enterProjectQuality"));
+    if (!formState.value.mode) return window.$message.warning($t("workbench.project.msg.selectMode"));
+  }
   if (isEdit.value) {
     emit("edit", {
       id: formState.value.id as unknown as string,
@@ -444,6 +472,8 @@ function handleOk() {
       directorManual: formState.value.directorManual,
       imageQuality: formState.value.imageQuality,
       mode: formState.value.mode,
+      authorPersona: formState.value.authorPersona,
+      targetAudience: formState.value.targetAudience,
     });
   } else {
     emit("add", {
@@ -458,6 +488,8 @@ function handleOk() {
       imageQuality: formState.value.imageQuality,
       directorManual: formState.value.directorManual,
       mode: formState.value.mode,
+      authorPersona: formState.value.authorPersona,
+      targetAudience: formState.value.targetAudience,
     });
   }
   resetForm();
@@ -497,6 +529,8 @@ watch(addProjectShow, async (visible) => {
         projectType: props.projectData.projectType || "novel",
         mode: props.projectData.mode || "text",
         directorManual: props.projectData.directorManual || "",
+        authorPersona: props.projectData.authorPersona || "",
+        targetAudience: props.projectData.targetAudience || "",
       };
       // 编辑模式下主动获取视频模型详情，填充 mode 列表以回显 label
       if (props.projectData.videoModel) {
