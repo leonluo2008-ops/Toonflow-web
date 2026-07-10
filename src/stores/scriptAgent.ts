@@ -57,6 +57,7 @@ function makeScriptAgentStore(projectId: string) {
         { tag: "storySkeleton", keepInMessage: false },
         { tag: "adaptationStrategy", keepInMessage: false },
         { tag: "scriptItem", keepInMessage: false },
+        { tag: "currentStage", keepInMessage: false },
       ],
       onXmlTag: (data) => {
         const { tag, value, children, status, attrs } = data;
@@ -74,6 +75,12 @@ function makeScriptAgentStore(projectId: string) {
             } else {
               planData.value.script.push({ name, content });
             }
+          }
+        } else if (tag === "currentStage") {
+          const stage = value?.trim();
+          const summary = attrs.summary ?? "";
+          if (stage) {
+            axios.post("/scriptAgent/updateStage", { projectId, stage, summary }).catch(() => {});
           }
         }
         if (status === "complete") {
