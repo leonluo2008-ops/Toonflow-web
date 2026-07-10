@@ -185,6 +185,38 @@
                 </div>
               </div>
             </t-tab-panel>
+            <!-- 章节台账 tab -->
+            <t-tab-panel :value="4" label="章节台账">
+              <div class="panelContent">
+                <t-empty v-if="!novelLedger.length" title="暂无章节数据" />
+                <table v-else class="ledgerTable">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>章节</th>
+                      <th>状态</th>
+                      <th>审计</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="(item, idx) in novelLedger" :key="item.id || idx">
+                      <td>{{ idx + 1 }}</td>
+                      <td>{{ item.chapter || `第${item.chapterIndex}章` }}</td>
+                      <td>
+                        <t-tag :theme="item.eventState === 1 ? 'success' : 'default'" size="small">
+                          {{ item.eventState === 1 ? '已完成' : '进行中' }}
+                        </t-tag>
+                      </td>
+                      <td>
+                        <t-tag :theme="auditTheme(item.auditStatus)" size="small">
+                          {{ item.auditStatus || '待审计' }}
+                        </t-tag>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </t-tab-panel>
           </t-tabs>
         </div>
       </Pane>
@@ -237,6 +269,24 @@ import editMdPreivew from "@/components/editMdPreivew.vue";
 import scriptAgentStore from "@/stores/scriptAgent";
 import { STAGE_STEPS } from "@/stores/scriptAgent";
 const { connected, messages, status, planData, thinkLevel, projectStage, stageIndex } = storeToRefs(scriptAgentStore());
+
+// 章节台账
+const novelLedger = ref<any[]>([]);
+
+async function getNovelLedger() {
+  const { data } = await axios.post("/novel/getNovelData", { projectId: project.value?.id });
+  novelLedger.value = data || [];
+}
+
+function auditTheme(status: string): string {
+  switch (status) {
+    case "pass": return "success";
+    case "fail": return "danger";
+    case "revising": return "warning";
+    default: return "default";
+  }
+}
+
 const thinkLevelOptions = [
   { label: $t("workbench.scriptAgent.thinkLevel.off"), value: 0 },
   { label: $t("workbench.scriptAgent.thinkLevel.light"), value: 1 },
@@ -288,6 +338,7 @@ onMounted(() => {
   if (messages.value.length <= 0) messages.value = [...defMsg, ...messages.value];
   getPlanData();
   getNovel();
+  getNovelLedger();
   scriptAgentStore().connect();
   // 从项目数据初始化阶段
   if (project.value?.stage) {
@@ -575,6 +626,25 @@ function toggleAllCards() {
     white-space: nowrap;
     min-width: 80px;
     text-align: right;
+  }
+}
+
+.ledgerTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  th, td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--td-border-level-1-color);
+  }
+  th {
+    font-weight: 600;
+    color: var(--td-text-color-secondary);
+    background: var(--td-bg-color-secondarycontainer);
+  }
+  td {
+    color: var(--td-text-color-primary);
   }
 }
 
