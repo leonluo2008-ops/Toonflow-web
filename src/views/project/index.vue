@@ -94,6 +94,13 @@ async function openProject(projectId: string | undefined) {
 
   if (!item) return window.$message.error($t("workbench.project.msg.notFound"));
 
+  // scriptCreation 不依赖 imageModel/videoModel，跳过校验直接进入
+  if (item.projectType === "scriptCreation") {
+    project.value = item;
+    router.push(`/scriptAgent`);
+    return;
+  }
+
   if (!item.imageModel || !item.videoModel) {
     window.$message.warning($t("workbench.project.msg.modelProviderDisabled"));
     return openEdit(item);
