@@ -13,6 +13,8 @@ interface Project {
   imageQuality: "1K" | "2K" | "4K" | "";
   mode: string;
   directorManual: string;
+  stage: string;
+  decisionLog: string;
 }
 
 export default defineStore(

@@ -1,5 +1,22 @@
 <template>
   <div class="scriptAgent">
+    <!-- 工作流进度条 -->
+    <div class="stageBar">
+      <div class="stageBarInner">
+        <div class="stageBarLabel">工作流进度：</div>
+        <div class="stageSteps">
+          <div
+            v-for="(step, idx) in STAGE_STEPS"
+            :key="step"
+            class="stageStep"
+            :class="{ active: idx === stageIndex, done: idx < stageIndex }"
+            :title="step">
+            <div class="stageDot" />
+          </div>
+        </div>
+        <div class="stageBarCurrent">{{ projectStage || "构思中" }}</div>
+      </div>
+    </div>
     <Splitpanes class="default-theme data f">
       <Pane :size="30" :min-size="15" class="operate">
         <div class="box pr">
@@ -218,7 +235,8 @@ const { project } = storeToRefs(projectStore());
 const isScriptCreation = computed(() => project.value?.projectType === "scriptCreation");
 import editMdPreivew from "@/components/editMdPreivew.vue";
 import scriptAgentStore from "@/stores/scriptAgent";
-const { connected, messages, status, planData, thinkLevel } = storeToRefs(scriptAgentStore());
+import { STAGE_STEPS } from "@/stores/scriptAgent";
+const { connected, messages, status, planData, thinkLevel, projectStage, stageIndex } = storeToRefs(scriptAgentStore());
 const thinkLevelOptions = [
   { label: $t("workbench.scriptAgent.thinkLevel.off"), value: 0 },
   { label: $t("workbench.scriptAgent.thinkLevel.light"), value: 1 },
@@ -271,7 +289,10 @@ onMounted(() => {
   getPlanData();
   getNovel();
   scriptAgentStore().connect();
-
+  // 从项目数据初始化阶段
+  if (project.value?.stage) {
+    projectStage.value = project.value.stage;
+  }
   if (messages.value.length <= 1) getHistory();
 });
 const agentWorkDataId = ref<number>();
@@ -503,6 +524,61 @@ function toggleAllCards() {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+}
+
+.stageBar {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  background: var(--td-bg-color-secondarycontainer);
+  border: 1px solid var(--td-border-level-1-color);
+  border-radius: 8px;
+  margin-bottom: 4px;
+  .stageBarInner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .stageBarLabel {
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--td-text-color-secondary);
+  }
+  .stageSteps {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    overflow-x: auto;
+  }
+  .stageStep {
+    .stageDot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--td-border-level-2-color);
+      transition: all 0.3s ease;
+    }
+    &.done .stageDot {
+      background: var(--td-success-color);
+    }
+    &.active .stageDot {
+      background: var(--td-brand-color);
+      box-shadow: 0 0 0 3px var(--td-brand-color-light);
+      transform: scale(1.2);
+    }
+  }
+  .stageBarCurrent {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--td-brand-color);
+    white-space: nowrap;
+    min-width: 80px;
+    text-align: right;
+  }
+}
+
+.scriptAgent .default-theme.data.f {
   :deep(.splitpanes__pane) {
     background-color: transparent !important;
   }
